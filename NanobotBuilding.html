@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Build Your Nanobot</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+        text-align: center;
+    }
+    .section {
+        margin-bottom: 30px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fafafa;
+    }
+    button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    #result {
+        margin-top: 25px;
+        padding: 20px;
+        font-size: 1.2rem;
+        border-radius: 8px;
+        display: none;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Tiny Tumor Terminators</h1>
+    <h2>Build Your Nanobot</h2>
+    <p>Select one option from each category below. Then click the button to see your nanobot's optimal application.</p>
+
+    <!-- BODY MATERIAL -->
+    <div class="section">
+        <h2>1. Body Material</h2>
+        <label><input type="radio" name="body" value="inorganic"> Inorganic</label><br>
+        <label><input type="radio" name="body" value="organic"> Organic</label><br>
+        <label><input type="radio" name="body" value="biohybrid"> Biohybrid</label>
+    </div>
+
+    <!-- PROPULSION -->
+    <div class="section">
+        <h2>2. Propulsion System</h2>
+        <label><input type="radio" name="prop" value="magnetic"> Magnetic Propulsion</label><br>
+        <label><input type="radio" name="prop" value="catalytic"> Catalytic Motor</label><br>
+        <label><input type="radio" name="prop" value="ultrasound"> Ultrasound / Acoustic</label>
+    </div>
+
+    <!-- SENSORS -->
+    <div class="section">
+        <h2>3. Sensor System</h2>
+        <label><input type="radio" name="sensor" value="biochem"> Biochemical Sensor</label><br>
+        <label><input type="radio" name="sensor" value="rf"> Long-Range Tracking (RF / Magnetic)</label><br>
+        <label><input type="radio" name="sensor" value="optical"> Optical / Fluorescent</label>
+    </div>
+
+    <!-- RELEASE -->
+    <div class="section">
+        <h2>4. Release Mechanism</h2>
+        <label><input type="radio" name="release" value="stimulus"> Stimulus-Responsive</label><br>
+        <label><input type="radio" name="release" value="bioactuator"> Bio-Actuator</label><br>
+        <label><input type="radio" name="release" value="electro"> Electro-Actuated</label>
+    </div>
+
+    <button onclick="evaluateBot()">Determine Application</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function evaluateBot() {
+    const body = document.querySelector('input[name="body"]:checked');
+    const prop = document.querySelector('input[name="prop"]:checked');
+    const sensor = document.querySelector('input[name="sensor"]:checked');
+    const release = document.querySelector('input[name="release"]:checked');
+    const resultBox = document.getElementById('result');
+
+    if (!body || !prop || !sensor || !release) {
+        resultBox.style.display = 'block';
+        resultBox.style.background = '#ffdddd';
+        resultBox.textContent = "❗ Please select one option from each category.";
+        return;
+    }
+
+    let result = "";
+
+    // RULE SET
+
+    // A — Cancer Targeting
+    if (sensor.value === "biochem" && release.value === "stimulus" && (prop.value === "magnetic" || prop.value === "catalytic")) {
+        result = "Cancer Targeting / Tumour Therapy";
+    }
+
+    // B — Bloodstream Monitoring
+    else if (sensor.value === "rf" && (body.value === "organic" || body.value === "inorganic") && (prop.value === "magnetic" || prop.value === "ultrasound")) {
+        result = "Bloodstream Monitoring / Smart Diagnostics";
+    }
+
+    // C — Microsurgery
+    else if (prop.value === "magnetic" && body.value === "inorganic" && (release.value === "electro" || release.value === "stimulus")) {
+        result = "Minimally Invasive Microsurgery";
+    }
+
+    // D — Local Drug Delivery
+    else if (sensor.value === "optical" && release.value === "stimulus" && body.value === "biohybrid") {
+        result = "Drug Delivery in Localized Tissue";
+    }
+
+    // FAIL CASE — No valid configuration
+    else {
+        result = "FAIL: The selected systems are not compatible for any known medical application.";
+    }
+
+    resultBox.style.display = 'block';
+    resultBox.style.background = result.startsWith("FAIL") ? '#ffdddd' : '#ddffdd';
+    resultBox.textContent = result;
+}
+</script>
+
+</body>
+</html>
