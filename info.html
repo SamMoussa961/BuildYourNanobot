@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanobot Design Reference Slides</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+        line-height: 1.6;
+    }
+    .slide {
+        background: #fff;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        margin-top: 0;
+    }
+    .note {
+        background: #e8f4ff;
+        padding: 10px;
+        border-left: 4px solid #007acc;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+    ul { margin-left: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Nanobot Design Reference Slides</h1>
+<p>This page summarizes key selection slides for building a medical nanobot, based on an academic research article. All content is formatted for public educational use.</p>
+
+<a href="./NanobotBuilding.html">Homepage</a>
+
+<div class="slide">
+<h2>Frame & Materials</h2>
+<ul>
+<li><strong>Inorganic frame (CNT / metallic microstructures)</strong> — high structural robustness; enables embedding magnetic materials and electrodes; may raise toxicity/biocompatibility concerns.</li>
+<li><strong>Organic / biomolecular frame (DNA origami, proteins)</strong> — excellent biocompatibility, self-assembly potential, molecular recognition (good for targeting), but limited complexity & robustness.</li>
+<li><strong>Biohybrid (synthetic scaffold + living micro-swimmer)</strong> — very efficient propulsion and responsiveness; challenge: keeping biological components viable & safe.</li>
+</ul>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+<h2>Sensor Suite</h2>
+<ul>
+<li><strong>Long-range tracking (magnetic / RFID / CMOS transponder)</strong> — good for coarse navigation and external monitoring (phone/cloud telemetry); useful for bloodstream-level monitoring.</li>
+<li><strong>Short-range biochemical sensor (pH, protease, receptor-binding)</strong> — good for tissue/tumour detection and on-site release triggers.</li>
+<li><strong>Optical / fluorescence tag</strong> — high spatial resolution in transparent tissues; limited penetration depth.</li>
+</ul>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+<h2>Actuator / Cargo Release</h2>
+<ul>
+<li><strong>Flagellar / motor-protein actuation (bio-inspired)</strong> — biomimetic motion, high recognition; protein instability in vivo is a challenge.</li>
+<li><strong>Stimulus-responsive soft materials (PNIPAM, LCEs)</strong> — shape-changing release with temperature/light; risk: global temperature changes affect tissue.</li>
+<li><strong>Electrostatic / CNT-based electro-actuators</strong> — compact, electrically driven motion; integration & power challenges.</li>
+</ul>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+<h2>Propulsion</h2>
+<ul>
+<li><strong>Fuel-based catalytic motors</strong> — high thrust; H₂O₂ toxicity, trajectory control issues. [Ref: Section 2.3]</li>
+<li><strong>Magnetic propulsion</strong> — remote fuel-free control; penetrates tissue; requires magnetic field hardware; strength decays with distance.</li>
+<li><strong>Acoustic / ultrasound propulsion</strong> — non-invasive; fuel-free; limited by penetration/targeting resolution.</li>
+<li><strong>Electric or light-driven</strong> — extremely fast; limited penetration and requires precise external control.</li>
+</ul>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+<h2>Power & Energy Strategy</h2>
+<ul>
+<li><strong>Onboard chemical (fuel cell / ATP-mimic)</strong> — autonomy but limited energy and byproduct issues.</li>
+<li><strong>Harvested environmental energy</strong> — glucose/enzymes; variable availability.</li>
+<li><strong>Externally supplied</strong> — magnetic induction/light/ultrasound/e-field; reliable but requires hardware.</li>
+</ul>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+<h2>Navigation & Control</h2>
+<ul>
+<li><strong>Open-loop external control</strong> — magnetic/ultrasound steering; needs imaging/feedback.</li>
+<li><strong>Chemical/biological taxis</strong> — chemotaxis/phototaxis; autonomous but imprecise due to Brownian motion.</li>
+<li><strong>Hybrid closed-loop (sensors + imaging)</strong> — best precision; technologically complex.</li>
+</ul>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide">
+<h2>Data Transmission & Security</h2>
+<ul>
+<li><strong>RF/CMOS transponder</strong> — telemetry to smartphone/cloud; privacy concerns.</li>
+<li><strong>Magnetic resonance signatures / MPI</strong> — deep‑tissue localization with contrast.</li>
+<li><strong>No transmission</strong> — low risk but no real‑time feedback.</li>
+</ul>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide">
+<h2>Monitoring / Imaging</h2>
+<ul>
+<li><strong>MRI / MPI</strong> — deep 3D imaging; strong contrast; metal artifacts possible.</li>
+<li><strong>X‑ray / CT</strong> — real‑time; ionizing radiation.</li>
+<li><strong>Optical / fluorescence</strong> — high resolution; superficial only.</li>
+<li><strong>Ultrasound</strong> — safe, real‑time; limited depth/resolution.</li>
+</ul>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide">
+<h2>Application Goal</h2>
+<ul>
+<li><strong>Targeted cancer therapy</strong> — needs penetrating propulsion, tumour sensors, controlled release.</li>
+<li><strong>Bloodstream monitoring / diabetes</strong> — long‑circulating design with telemetry.</li>
+<li><strong>Minimally invasive microsurgery / axon guidance</strong> — precise steering & imaging.</li>
+<li><strong>Dentistry / local repair</strong> — local release; surface‑level environments.</li>
+</ul>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide">
+<h2>Disposal / Biocompatibility</h2>
+<ul>
+<li><strong>Biodegradable materials</strong> — safe breakdown requires metabolite testing.</li>
+<li><strong>Magnetic retrieval</strong> — suitable for non‑degradable systems.</li>
+<li><strong>Permanent implant (rare)</strong> — regulatory/safety concerns.</li>
+</ul>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide">
+<h2>Outcome: What Is Your Nanobot Best For?</h2>
+<ul>
+<li><strong>Magnetic propeller + magnetic frame + MRI/MPI + RF telemetry</strong> → vascular drug delivery / plaque removal.</li>
+<li><strong>Biohybrid + biochemical sensors + chemotaxis</strong> → tumour penetration / local microsurgery.</li>
+<li><strong>Catalytic motor + pH‑triggered release + fluorescence imaging</strong> → surface/tumour micro‑environment delivery.</li>
+<li><strong>PNIPAM/LCE + magnetic steering + ultrasound monitoring</strong> → on‑demand cargo release near superficial organs.</li>
+<li><strong>CMOS transponder + glucose sensor + low‑power telemetry</strong> → continuous glucose monitoring / diabetes alert system.</li>
+</ul>
+</div>
+
+</body>
+</html>
